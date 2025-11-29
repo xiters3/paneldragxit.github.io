@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Painel Dragmonxy Beta — Mockup</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0d;
+      --panel:#0f1113;
+      --muted:#bca7b8;
+      --text:#f6eaff;
+
+      /* tema ungu lembut */
+      --accent:#b66bff;
+      --accent-2:#8a3afc;
+      --accent-soft:#cfa8ff;
+      --radius:14px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#09090a 0%, #160a24 100%);
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+    }
+
+    /* container hidden until correct key */
+    .container{
+      width:100%;
+      max-width:420px;
+      background:rgba(18,14,27,0.9);
+      border-radius:20px;
+      padding:20px;
+      box-shadow:0 10px 35px rgba(111,56,209,0.25);
+      border:1px solid rgba(204,180,255,0.08);
+      display:none;
+    }
+
+    .header{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px;
+    }
+
+    .back {
+      width:36px;height:36px;border-radius:10px;
+      background:rgba(255,255,255,0.04); display:flex;align-items:center;justify-content:center;
+      font-weight:700;color:var(--muted);
+    }
+    .title {
+      font-weight:700;font-size:15px;letter-spacing:0.6px;
+      color:var(--text);
+    }
+    .subtitle {
+      font-size:12px;color:var(--muted);
+      margin-top:4px;
+    }
+
+    .section{
+      margin-top:18px;
+      padding:14px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.008));
+      border:1px solid rgba(204,180,255,0.06);
+    }
+
+    .section + .section{margin-top:12px}
+
+    .row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .label{
+      font-weight:600;
+      font-size:16px;
+      color:#f8e8ff;
+    }
+    .desc{
+      color:var(--muted);
+      font-size:13px;
+      margin-top:6px;
+      line-height:1.35;
+    }
+
+    /* Toggle switch */
+    .toggle{
+      --size:44px;
+      position:relative;
+      width:52px;height:28px;
+    }
+    .toggle input{display:none}
+    .slider{
+      position:absolute; inset:0;
+      background:rgba(208,167,255,0.12);
+      border-radius:999px;
+      transition:all .22s ease;
+      border:1px solid rgba(0,0,0,0.25);
+    }
+    .knob{
+      position:absolute;
+      top:3px;left:3px;
+      width:22px;height:22px;border-radius:50%;
+      background:#f1dfff;
+      transform:translateX(0);
+      transition:all .22s ease;
+      box-shadow:0 4px 10px rgba(0,0,0,0.5);
+    }
+    .toggle input:checked + .slider{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      border:1px solid rgba(0,0,0,0.2);
+      box-shadow:0 0 14px rgba(176,115,255,0.55);
+    }
+    .toggle input:checked + .slider .knob{
+      transform:translateX(24px);
+      background:white;
+      box-shadow:0 6px 18px rgba(128,56,255,0.25);
+    }
+
+    /* Slider bar */
+    .sens-title{
+      text-align:center;
+      margin-top:14px;
+      font-weight:700;color:var(--text);
+    }
+    .sens-desc{color:var(--muted);font-size:13px;text-align:center;margin-bottom:8px}
+    .range-wrap{display:flex;align-items:center;gap:12px;padding:10px 6px}
+    input[type=range]{
+      -webkit-appearance:none; appearance:none;
+      width:100%;
+      height:8px;
+      background:rgba(208,167,255,0.18);
+      border-radius:99px;
+      outline:none;
+    }
+    input[type=range]::-webkit-slider-thumb{
+      -webkit-appearance:none; appearance:none;
+      width:20px;height:20px;border-radius:50%; background:var(--accent);
+      box-shadow:0 6px 18px rgba(143,70,255,0.35);
+      border:4px solid rgba(0,0,0,0.12);
+      cursor:pointer;
+    }
+    .buttons{
+      display:flex;gap:12px;margin-top:12px;
+    }
+    .btn{
+      flex:1;padding:12px 10px;border-radius:12px;text-align:center;font-weight:700;
+      background:linear-gradient(180deg,var(--accent),var(--accent-2));
+      color:white; border:none; cursor:pointer; letter-spacing:1px;
+      box-shadow:0 8px 24px rgba(128,50,255,0.22);
+    }
+
+    .muted-block{color:var(--muted);font-size:14px;margin-top:10px}
+
+    /* smaller controls and list */
+    .list-item{padding:10px 0;border-bottom:1px dashed rgba(255,255,255,0.02);display:flex;align-items:flex-start;justify-content:space-between}
+    .list-left{max-width:78%}
+    .list-title{font-weight:700;font-size:15px;color:var(--text)}
+    .list-desc{color:var(--muted);font-size:13px;margin-top:6px}
+
+    footer{margin-top:18px;color:var(--muted);font-size:12px;text-align:center}
+
+    /* LOGIN OVERLAY */
+    #keyScreen{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.75);
+      backdrop-filter:blur(4px);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      gap:20px;
+      z-index:99;
+    }
+
+    #keyBox{
+      background:#16101f;
+      padding:30px 24px;
+      border-radius:18px;
+      width:92%;
+      max-width:340px;
+      text-align:center;
+      border:1px solid rgba(204,180,255,0.15);
+      box-shadow:0 8px 32px rgba(111,56,209,0.25);
+    }
+
+    #keyBox h2{
+      margin:0 0 10px;
+      font-size:20px;
+      font-weight:700;
+      color:#f5eaff;
+    }
+
+    #panelKey{
+      width:100%;
+      padding:12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.1);
+      background:#110c19;
+      color:white;
+      text-align:center;
+      font-size:15px;
+      outline:none;
+    }
+
+    #enterBtn{
+      width:100%;
+      margin-top:14px;
+      padding:12px;
+      font-weight:700;
+      border-radius:12px;
+      border:none;
+      cursor:pointer;
+      background:linear-gradient(180deg,var(--accent),var(--accent-2));
+      color:white;
+      box-shadow:0 6px 18px rgba(128,50,255,0.24);
+      letter-spacing:1px;
+    }
+
+    #errorMsg{
+      margin-top:10px;
+      color:#ff7abf;
+      font-size:14px;
+      display:none;
+    }
+
+    @media (max-width:420px){
+      body{padding:14px}
+      .container{padding:14px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN OVERLAY -->
+  <div id="keyScreen" aria-hidden="false">
+    <div id="keyBox" role="dialog" aria-label="Login Key">
+      <h2>Digite sua KEY</h2>
+      <input id="panelKey" type="text" placeholder="Insira a key aqui..." aria-label="Key Input">
+      <button id="enterBtn">ENTRAR</button>
+      <div id="errorMsg" role="status" aria-live="polite">Key incorreta!</div>
+    </div>
+  </div>
+
+  <!-- MAIN PANEL (hidden until key valid) -->
+  <main class="container" role="main" aria-label="Painel XBrake Beta">
+    <header class="header">
+      <div class="back" aria-hidden="true">←</div>
+      <div>
+        <div class="title">PAINEL XDRAG BETA</div>
+        <div class="subtitle">Configuration key do painel</div>
+      </div>
+    </header>
+
+    <!-- Headtrick -->
+    <section class="section" aria-labelledby="headtrick">
+      <div class="row">
+        <div>
+          <div id="headtrick" class="label">Headtrick</div>
+        </div>
+        <label class="toggle" title="Toggle Headtrick">
+          <input id="t-head" type="checkbox">
+          <span class="slider"><span class="knob"></span></span>
+        </label>
+      </div>
+      <p class="desc">
+        O Aim Assist laćharel e ćaćutnipen e ćhinavipnaski, aźutindoj e khelutnen te ćhiven automatikane pire ćorre riga e dušmanencar.
+      </p>
+    </section>
+
+    <!-- Precision Check -->
+    <section class="section" aria-labelledby="norecoil">
+      <div class="row">
+        <div>
+          <div id="norecoil" class="label">Precision Check</div>
+        </div>
+        <label class="toggle" title="Toggle No Recoil">
+          <input id="t-recoil" type="checkbox">
+          <span class="slider"><span class="knob"></span></span>
+        </label>
+      </div>
+      <p class="desc">
+        verificação de pressão.
+      </p>
+    </section>
+
+    <!-- Sensibilidade da Tela -->
+    <section class="section" aria-labelledby="sens">
+      <div class="sens-title">Sensibilidade da Tela</div>
+      <div class="sens-desc">Defina sua Sensibilidade Arrastando o Ponteiro</div>
+
+      <div class="range-wrap" aria-hidden="false">
+        <input id="sensRange" type="range" min="0" max="100" value="48" aria-label="Sensibilidade da Tela">
+      </div>
+
+      <div class="buttons" role="group" aria-label="Aimbot buttons">
+        <button class="btn" id="btn-aimlock">+ AIMLOCK</button>
+        <button class="btn" id="btn-aimbot">+ AIMBOT</button>
+      </div>
+    </section>
+
+    <!-- Anti Ban / Fake Lag / Bypass -->
+    <section class="section" aria-labelledby="security">
+      <div id="security" class="label">Segurança</div>
+
+      <div class="list-item" style="padding-top:12px">
+        <div class="list-left">
+          <div class="list-title">Anti Ban</div>
+          <div class="list-desc">Protégez votre compte et supprimez les données de jogo.</div>
+        </div>
+        <label class="toggle">
+          <input id="t-antiban" type="checkbox">
+          <span class="slider"><span class="knob"></span></span>
+        </label>
+      </div>
+
+      <div class="list-item">
+        <div class="list-left">
+          <div class="list-title">Fix Lag</div>
+          <div class="list-desc">Evitar "ping" instável/atraso durante o jogo.</div>
+        </div>
+        <label class="toggle">
+          <input id="t-fakelag" type="checkbox">
+          <span class="slider"><span class="knob"></span></span>
+        </label>
+      </div>
+
+      <div class="list-item" style="border-bottom:none;">
+        <div class="list-left">
+          <div class="list-title">Bypass</div>
+          <div class="list-desc">Permite que o jogador continue jogando mesmo com alguma restrição imposta a ele.</div>
+        </div>
+        <label class="toggle">
+          <input id="t-bypass" type="checkbox">
+          <span class="slider"><span class="knob"></span></span>
+        </label>
+      </div>
+    </section>
+
+    <footer>DRAGMONXY UI — Monnxstro visual</footer>
+  </main>
+
+  <script>
+    // Elements
+    const keyInput = document.getElementById("panelKey");
+    const enterBtn = document.getElementById("enterBtn");
+    const keyScreen = document.getElementById("keyScreen");
+    const panel = document.querySelector(".container");
+    const errorMsg = document.getElementById("errorMsg");
+
+    // UI controls to bind (restore functionality)
+    const range = document.getElementById('sensRange');
+    const btnAimlock = document.getElementById('btn-aimlock');
+    const btnAimbot = document.getElementById('btn-aimbot');
+
+    // Attach range listener (works whether panel was hidden or not)
+    if (range) {
+      range.addEventListener('input', (e) => {
+        console.log('Sensibilidade:', e.target.value);
+      });
+    }
+
+    // Attach button handlers (restore demo alerts)
+    if (btnAimlock) {
+      btnAimlock.addEventListener('click', () => {
+        alert('AIMLOCK button pressed (active)');
+      });
+    }
+    if (btnAimbot) {
+      btnAimbot.addEventListener('click', () => {
+        alert('AIMBOT button pressed (active)');
+      });
+    }
+
+    // Helper: show panel
+    function unlockPanel() {
+      keyScreen.style.display = "none";
+      panel.style.display = "block";
+      // move focus to first control for accessibility
+      const firstControl = document.getElementById('t-head') || btnAimlock || range;
+      if (firstControl) firstControl.focus();
+    }
+
+    // Enter key support on input
+    keyInput.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter') {
+        enterBtn.click();
+      }
+    });
+
+    // Click handler for enter
+    enterBtn.addEventListener("click", () => {
+      if (keyInput.value.trim() === "dragxit99") {
+        unlockPanel();
+      } else {
+        errorMsg.style.display = "block";
+        setTimeout(()=> errorMsg.style.display="none", 2000);
+      }
+    });
+
+    // Optional: allow closing overlay if already stored in session (not required)
+    // e.g., if you want to remember key for this session:
+    // if (sessionStorage.getItem('panelKey') === 'dragxit99') unlockPanel();
+  </script>
+
+</body>
+</html>
